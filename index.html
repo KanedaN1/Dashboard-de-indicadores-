@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Operacional - Terceirização</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="ph-fill ph-buildings"></i>
+            <h2>NEXUS<span>OP</span></h2>
+        </div>
+        
+        <nav class="nav-menu">
+            <ul>
+                <li class="active"><a href="#"><i class="ph ph-squares-four"></i> Visão Geral</a></li>
+                <li><a href="#"><i class="ph ph-users"></i> Efetivo</a></li>
+                <li><a href="#"><i class="ph ph-calendar-check"></i> Escalas</a></li>
+                <li><a href="#"><i class="ph ph-warning-circle"></i> Ocorrências</a></li>
+                <li><a href="#"><i class="ph ph-chart-line-up"></i> Relatórios</a></li>
+                <li><a href="#"><i class="ph ph-gear"></i> Configurações</a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=Nikolas+Cardoso&background=2e323a&color=fff&rounded=true" alt="User Avatar">
+                <div class="user-details">
+                    <span class="user-name">Nikolas Cardoso</span>
+                    <span class="user-role">Analista Operacional</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menu-toggle">
+                    <i class="ph ph-list"></i>
+                </button>
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Buscar postos, colaboradores ou ocorrências...">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="date-filter">
+                    <i class="ph ph-calendar"></i>
+                    <span>Abril 2026</span>
+                    <i class="ph ph-caret-down"></i>
+                </div>
+                <button class="notification-btn">
+                    <i class="ph ph-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container">
+            
+            <div class="page-header">
+                <h1>Painel de Controle</h1>
+                <p>Acompanhamento estratégico de terceirização (Portaria, Limpeza e Zeladoria)</p>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon blue">
+                        <i class="ph ph-users-three"></i>
+                    </div>
+                    <div class="kpi-details">
+                        <h3>Efetivo Ativo</h3>
+                        <div class="kpi-value">
+                            <h2>1.248</h2>
+                            <span class="trend positive"><i class="ph ph-trend-up"></i> +2.4%</span>
+                        </div>
+                        <p>Colaboradores alocados</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon green">
+                        <i class="ph ph-shield-check"></i>
+                    </div>
+                    <div class="kpi-details">
+                        <h3>Cobertura Operacional</h3>
+                        <div class="kpi-value">
+                            <h2>98.5%</h2>
+                            <span class="trend positive"><i class="ph ph-trend-up"></i> +0.5%</span>
+                        </div>
+                        <p>Postos de trabalho cobertos</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon red">
+                        <i class="ph ph-warning"></i>
+                    </div>
+                    <div class="kpi-details">
+                        <h3>Ocorrências</h3>
+                        <div class="kpi-value">
+                            <h2>42</h2>
+                            <span class="trend negative"><i class="ph ph-trend-down"></i> -15%</span>
+                        </div>
+                        <p>Faltas, atrasos ou incidentes</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon purple">
+                        <i class="ph ph-star"></i>
+                    </div>
+                    <div class="kpi-details">
+                        <h3>Satisfação do Cliente</h3>
+                        <div class="kpi-value">
+                            <h2>4.8/5</h2>
+                            <span class="trend neutral"><i class="ph ph-minus"></i> 0.0%</span>
+                        </div>
+                        <p>NPS do mês atual</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <!-- Line Chart -->
+                <div class="chart-container glass-panel col-span-2">
+                    <div class="chart-header">
+                        <h3>Horas Trabalhadas vs Horas Extras</h3>
+                        <button class="chart-action"><i class="ph ph-dots-three"></i></button>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="hoursChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Doughnut Chart -->
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <h3>Distribuição de Efetivo</h3>
+                        <button class="chart-action"><i class="ph ph-dots-three"></i></button>
+                    </div>
+                    <div class="chart-body doughnut-body">
+                        <canvas id="staffChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="chart-container glass-panel col-span-full">
+                    <div class="chart-header">
+                        <h3>Ocorrências por Cliente (Top 5)</h3>
+                        <button class="chart-action"><i class="ph ph-dots-three"></i></button>
+                    </div>
+                    <div class="chart-body bar-body">
+                        <canvas id="incidentsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-container glass-panel">
+                <div class="table-header">
+                    <h3>Últimas Ocorrências Registradas</h3>
+                    <button class="btn-primary">Ver Todas</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Colaborador</th>
+                                <th>Posto / Cliente</th>
+                                <th>Tipo</th>
+                                <th>Data/Hora</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#OC-1042</td>
+                                <td>
+                                    <div class="cell-user">
+                                        <img src="https://ui-avatars.com/api/?name=Carlos+Silva&background=random" alt="Carlos">
+                                        <span>Carlos Silva</span>
+                                    </div>
+                                </td>
+                                <td>Condomínio Alpha</td>
+                                <td>Falta Justificada</td>
+                                <td>24/04/2026 - 06:00</td>
+                                <td><span class="status-badge resolved">Resolvido (Substituto)</span></td>
+                            </tr>
+                            <tr>
+                                <td>#OC-1043</td>
+                                <td>
+                                    <div class="cell-user">
+                                        <img src="https://ui-avatars.com/api/?name=Maria+Souza&background=random" alt="Maria">
+                                        <span>Maria Souza</span>
+                                    </div>
+                                </td>
+                                <td>Edifício Corporate Center</td>
+                                <td>Atraso (>30min)</td>
+                                <td>24/04/2026 - 07:45</td>
+                                <td><span class="status-badge warning">Em Análise</span></td>
+                            </tr>
+                            <tr>
+                                <td>#OC-1044</td>
+                                <td>
+                                    <div class="cell-user">
+                                        <img src="https://ui-avatars.com/api/?name=João+Pedro&background=random" alt="João">
+                                        <span>João Pedro</span>
+                                    </div>
+                                </td>
+                                <td>Shopping Sul</td>
+                                <td>Equipamento Quebrado</td>
+                                <td>23/04/2026 - 15:30</td>
+                                <td><span class="status-badge pending">Aberto</span></td>
+                            </tr>
+                            <tr>
+                                <td>#OC-1045</td>
+                                <td>
+                                    <div class="cell-user">
+                                        <img src="https://ui-avatars.com/api/?name=Ana+Lima&background=random" alt="Ana">
+                                        <span>Ana Lima</span>
+                                    </div>
+                                </td>
+                                <td>Hospital Central</td>
+                                <td>Reclamação Postura</td>
+                                <td>23/04/2026 - 10:15</td>
+                                <td><span class="status-badge resolved">Advertência Aplicada</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Script -->
+    <script src="js/main.js"></script>
+</body>
+</html>
